@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a2m"
+version = "1.0.0"
+description = "Learning population updates for continuous, mixed-variable and expensive optimization"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.16,<2", "torch>=2.8,<3"]
+
+[project.scripts]
+a2m-generate = "a2m.datasets.launch:main"
+a2m-build-manifest = "a2m.datasets.surrogate_manifest:main"
+a2m-train = "a2m.training.launch:main"
+a2m-evaluate = "a2m.evaluation.experiment:main"
+a2m-summarize = "a2m.evaluation.summarize:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"a2m.evaluation.benchmarks.data.bbob" = ["*.pkl", "*.json"]
+"a2m.evaluation.benchmarks.data.cec2020" = ["*.mat"]
+"a2m.evaluation.benchmarks.data.cec2026" = ["*.txt"]
