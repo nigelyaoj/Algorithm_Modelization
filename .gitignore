@@ -8,3 +8,4 @@ work/
 dist/
 build/
 .DS_Store
+results/
